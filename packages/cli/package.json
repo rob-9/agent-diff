@@ -1,0 +1,18 @@
+{
+  "name": "@logicdiff/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "logicdiff": "dist/main.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@logicdiff/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
