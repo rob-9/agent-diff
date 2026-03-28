@@ -1,23 +1,19 @@
-# Example GitHub Actions workflow — copy to .github/workflows/logicdiff.yml
-name: Logic Diff
+# Example GitHub Actions workflow — copy to .github/workflows/agentrace.yml
+name: Agent Trace
 on:
   pull_request:
     types: [opened, synchronize]
 
 permissions:
   pull-requests: write
-  checks: write
   contents: read
 
 jobs:
-  logic-diff:
+  agent-trace:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - uses: your-org/logicdiff-action@v1
+      - uses: your-org/agentrace-action@v1
         with:
-          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
           github-token: ${{ secrets.GITHUB_TOKEN }}

@@ -1,4 +1,21 @@
-import { ParsedDiff, ParsedFile, Hunk } from "./types.js";
+export interface ParsedDiff {
+  files: ParsedFile[];
+}
+
+export interface ParsedFile {
+  path: string;
+  status: "added" | "removed" | "modified" | "renamed";
+  oldPath?: string;
+  hunks: Hunk[];
+}
+
+export interface Hunk {
+  oldStart: number;
+  oldLines: number;
+  newStart: number;
+  newLines: number;
+  content: string;
+}
 
 /**
  * Parses unified diff format (output of `git diff`) into structured data.

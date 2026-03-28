@@ -1,11 +1,6 @@
-// Diff parsing (still useful as a utility)
+// Diff parsing utility
 export { parseDiff, summarizeDiff, countDiffLines } from "./parser.js";
-export type { ParsedDiff, ParsedFile, Hunk } from "./types.js";
-
-// LLM-based diff analysis (optional, requires API key)
-export { analyze } from "./analyzer.js";
-export { renderTerminal, renderMarkdown, renderAnnotations } from "./renderer.js";
-export type { LogicDiff, LogicOperation, DiffSpan, AnalyzerOptions } from "./types.js";
+export type { ParsedDiff, ParsedFile, Hunk } from "./parser.js";
 
 // Session parsing and trace analysis
 export { parseSession, listSessions, resolveProjectDir } from "./session.js";
