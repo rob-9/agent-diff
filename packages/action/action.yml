@@ -1,0 +1,36 @@
+name: "Logic Diff"
+description: "See what agents meant, not just what changed. Decomposes PRs into semantic operations."
+author: "logicdiff"
+
+inputs:
+  anthropic-api-key:
+    description: "Anthropic API key for Claude"
+    required: true
+  github-token:
+    description: "GitHub token for posting comments and check runs"
+    required: true
+    default: ${{ github.token }}
+  model:
+    description: "Claude model to use for analysis"
+    required: false
+    default: "claude-sonnet-4-20250514"
+  max-diff-lines:
+    description: "Maximum diff lines to analyze (larger diffs are truncated)"
+    required: false
+    default: "2000"
+
+outputs:
+  operations-count:
+    description: "Number of semantic operations identified"
+  summary:
+    description: "One-line summary of the PR's intent"
+  json:
+    description: "Full LogicDiff JSON output"
+
+runs:
+  using: "node20"
+  main: "dist/main.js"
+
+branding:
+  icon: "git-pull-request"
+  color: "purple"
