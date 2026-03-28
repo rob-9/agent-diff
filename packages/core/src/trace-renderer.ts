@@ -197,6 +197,7 @@ export function renderSessionListTerminal(sessions: SessionSummary[]): string {
 // ── Helpers ──
 
 function formatDuration(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return "unknown";
   if (seconds < 60) return `${seconds}s`;
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;

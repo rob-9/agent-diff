@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, openSync, readSync, closeSync } from "node:fs";
 import { join } from "node:path";
 
 // ── Session data model ──
@@ -179,9 +179,8 @@ export function listSessions(projectDir: string): SessionSummary[] {
     const stat = statSync(filePath);
     const id = entry.replace(".jsonl", "");
 
-    // Read first few lines to get metadata
-    const raw = readFileSync(filePath, "utf-8");
-    const firstLines = raw.split("\n").slice(0, 10);
+    // Read enough of the head to find metadata past any large snapshot lines
+    const firstLines = readHead(filePath, 32768);
 
     let slug = "";
     let branch = "";
@@ -207,6 +206,9 @@ export function listSessions(projectDir: string): SessionSummary[] {
       }
     }
 
+    // Skip sessions with no meaningful content
+    if (!prompt && !slug) continue;
+
     summaries.push({
       id,
       slug,
@@ -221,6 +223,18 @@ export function listSessions(projectDir: string): SessionSummary[] {
   return summaries.sort(
     (a, b) => new Date(b.startTime).getTime() - new Date(a.startTime).getTime()
   );
+}
+
+function readHead(filePath: string, bytes: number): string[] {
+  const buf = Buffer.alloc(bytes);
+  const fd = openSync(filePath, "r");
+  const bytesRead = readSync(fd, buf, 0, bytes, 0);
+  closeSync(fd);
+  const text = buf.subarray(0, bytesRead).toString("utf-8");
+  // Drop the last line since it may be truncated
+  const lines = text.split("\n");
+  lines.pop();
+  return lines;
 }
 
 /**

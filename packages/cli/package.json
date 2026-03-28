@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "bin": {
-    "logicdiff": "dist/main.js"
+    "agentrace": "dist/main.js"
   },
   "scripts": {
     "build": "tsc",
